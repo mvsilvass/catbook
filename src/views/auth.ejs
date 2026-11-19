@@ -1,10 +1,75 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autenticação</title>
-</head>
-<body>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= titulo %></title>
+    <link rel="shortcut icon" href="/icon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/auth.css" />
+  </head>
+  <body>
+    <main class="auth-container">
+      <section class="banner">
+        <img src="/assets/gato-espiando.png" alt="Gato preto ilustrado" />
+        <span class="logo-texto">catbook</span>
+      </section>
+
+      <section class="form-box">
+        <% if (modo === 'login') { %>
+          <h1>LOGIN</h1>
+
+          <form action="/login" method="POST">
+            <input 
+              type="text" 
+              name="username" 
+              placeholder="E-mail" 
+              required 
+            />
+
+            <input 
+              type="password" 
+              name="password" 
+              placeholder="Senha" 
+              required 
+            />
+
+            <button type="submit">Entrar</button>
+          </form>
+
+          <p>Não tem uma conta? <a href="/cadastro">Criar conta</a></p>
+
+        <% } else { %>
+          <h1>CRIAR CONTA</h1>
+
+          <form action="/cadastro" method="POST">
+            <input 
+              type="text" 
+              name="username" 
+              placeholder="Nome de usuário" 
+              required 
+            />
+
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="E-mail" 
+              required 
+            />
+
+            <input 
+              type="password" 
+              name="password" 
+              placeholder="Crie uma senha" 
+              required 
+            />
+
+            <button type="submit">Cadastrar</button>
+          </form>
+
+          <p>Já tem uma conta? <a href="/login">Fazer login</a></p>
+        <% } %>
+      </section>
+    </main>
+  </body>
 </html>

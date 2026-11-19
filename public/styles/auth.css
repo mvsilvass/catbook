@@ -1,0 +1,172 @@
+@import url("./global.css");
+
+body {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.auth-container {
+  box-shadow: 0 15px 35px rgba(250, 105, 158, 0.25);
+  background-color: white;
+  display: flex;
+  border-radius: 16px;
+  min-height: 480px;
+  max-width: 100%;
+  width: 820px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.banner {
+  background-color: var(--cor-primaria);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  margin: 0;
+  flex: 1;
+}
+
+.banner img {
+  margin-bottom: 16px;
+  max-width: 80%;
+  width: 180px;
+  height: auto;
+}
+
+.logo-texto {
+  font-family: "Fredoka", sans-serif;
+  color: var(--cor-texto);
+  letter-spacing: 6px;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.form-box {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  flex: 1;
+}
+
+.form-box h1 {
+  font-family: "Fredoka", sans-serif;
+  color: var(--cor-primaria);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+.form-box form {
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+}
+
+.form-box input {
+  background-color: var(--cor-fundo);
+  border: 2px solid transparent;
+  color: var(--cor-texto);
+  box-sizing: border-box;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  padding: 14px 20px;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.form-box input::placeholder {
+  color: #b88a9b;
+}
+
+.form-box input:focus {
+  border-color: var(--cor-secundaria);
+}
+
+.form-box button {
+  background-color: var(--cor-primaria);
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  color: white;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.form-box button:hover {
+  background-color: var(--cor-secundaria);
+}
+
+.form-box p {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.form-box a {
+  color: var(--cor-primaria);
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  .auth-container {
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    min-height: auto;
+  }
+
+  .banner {
+    padding: 28px 20px;
+  }
+
+  .banner img {
+    width: 120px;
+    margin-bottom: 10px;
+  }
+
+  .logo-texto {
+    letter-spacing: 4px;
+    font-size: 1.6rem;
+  }
+
+  .form-box {
+    padding: 32px 24px;
+  }
+
+  .form-box h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .form-box form {
+    max-width: 100%;
+    gap: 12px;
+  }
+}

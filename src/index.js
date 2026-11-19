@@ -9,8 +9,26 @@ app.use(express.static("public"));
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
-app.get("/", (req, res) => {
-    res.render("auth", { titulo: "Autenticação" });
+// Autenticação
+app.get('/', (req, res) => {
+  res.render('auth', { 
+    titulo: 'Login', 
+    modo: 'login' 
+  });
+});
+
+app.get('/login', (req, res) => {
+  res.render('auth', { 
+    titulo: 'Login', 
+    modo: 'login' 
+  });
+});
+
+app.get('/cadastro', (req, res) => {
+  res.render('auth', { 
+    titulo: 'Cadastro', 
+    modo: 'cadastro' 
+  });
 });
 
 app.listen(PORT, () => {
