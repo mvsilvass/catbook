@@ -2,9 +2,10 @@ const https = require("node:https");
 const express = require("express");
 const fs = require("node:fs");
 const path = require("path");
+require("dotenv").config();
 
 const app = express();
-const PORT = 3000;
+const PORT = dotenv.PORT;
 
 app.use(express.json());
 app.use(express.static("public"));
