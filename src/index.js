@@ -5,7 +5,7 @@ const path = require("path");
 require("dotenv").config();
 
 const app = express();
-const PORT = dotenv.PORT;
+const PORT = process.env.PORT;
 
 app.use(express.json());
 app.use(express.static("public"));
