@@ -13,7 +13,10 @@ app.set("view engine", "ejs");
 
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PUT, DELETE, OPTIONS",
+  );
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   next();
 });
@@ -25,14 +28,7 @@ const options = {
 };
 
 // Autenticação
-app.get("/", (req, res) => {
-  res.render("auth", {
-    titulo: "Login",
-    modo: "login",
-  });
-});
-
-app.get("/login", (req, res) => {
+app.get(["/", "/login"], (req, res) => {
   res.render("auth", {
     titulo: "Login",
     modo: "login",
