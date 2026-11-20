@@ -46,6 +46,22 @@ app.get("/cadastro", (req, res) => {
   });
 });
 
+app.post("/cadastro", async (req, res) => {
+  const { name, email, password } = req.body;
+  const password_hash = password;
+
+  try {
+    await pool.query(
+      "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3)",
+      [name, email, password_hash],
+    );
+    res.redirect("/login");
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Erro ao cadastrar usuario.");
+  }
+});
+
 pool
   .query("SELECT NOW()")
   .then(() => console.log("Conectado ao PostgreSQL"))
