@@ -46,6 +46,14 @@ app.get("/cadastro", (req, res) => {
   });
 });
 
+pool
+  .query("SELECT NOW()")
+  .then(() => console.log("Conectado ao PostgreSQL"))
+  .catch((err) => {
+    console.error("Falha ao conectar ao PostgreSQL:", err.message);
+    process.exit(1);
+  });
+
 https.createServer(options, app).listen(PORT, () => {
   console.log(`Servidor HTTPS iniciado em https://localhost:${PORT}`);
 });
