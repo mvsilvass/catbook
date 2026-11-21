@@ -10,6 +10,13 @@
   </head>
   <body>
     <main class="auth-container">
+      
+      <% if (typeof message !== 'undefined' && message) { %>
+        <div class="message <%= typeof type !== 'undefined' ? type : '' %>">
+          <span><%= message %></span>
+        </div>
+      <% } %>
+
       <section class="banner">
         <img src="/assets/gato-espiando.png" alt="Gato preto ilustrado" />
         <span class="logo-texto">catbook</span>
