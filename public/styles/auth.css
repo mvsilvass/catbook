@@ -127,6 +127,50 @@ body {
   font-weight: bold;
 }
 
+.message {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  padding: 16px 72px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  z-index: 1000;
+  animation: sumir 4s forwards;
+}
+
+.message.erro {
+  background-color: #ff4d6d;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+}
+
+.message.sucesso {
+  background-color: #2ec4b6;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(46, 196, 182, 0.35);
+}
+
+@keyframes sumir {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -15px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -15px);
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     height: auto;
