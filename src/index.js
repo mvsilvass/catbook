@@ -46,12 +46,10 @@ const options = {
 
 const { isAuthenticated, isAuthorized } = require("./guards/authGuard");
 const authController = require("./controllers/authController");
+const catsController = require("./controllers/catsController");
 
 app.use(authController);
-
-app.get("/gatos", isAuthenticated, (req, res) => {
-  res.render("cats");
-});
+app.use(catsController);
 
 app.get("/admin", isAuthenticated, isAuthorized, (req, res) => {
   res.send("Área restrita de administração");

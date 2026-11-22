@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álbum de raças</title>
+  <link rel="shortcut icon" href="/icon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="/styles/cats.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>CatBook</h1>
+    <p>Álbum de raças de gatinhos</p>
+  </header>
+
+  <main class="container">
+    <% if (cats.length === 0) { %>
+      <p class="empty-state">Nenhum gatinho encontrado nesta página!</p>
+    <% } else { %>
+      <div class="cats-grid">
+        <% cats.forEach(cat => { %>
+          <article 
+            class="cat-card" 
+            style="--frame: <%= cat.theme.frame %>; 
+                   --inner: <%= cat.theme.inner %>; 
+                   --text: <%= cat.theme.text %>; 
+                   --badge: <%= cat.theme.badge %>;">
+
+            <div class="card-inner">
+              <div class="card-top">
+                <span class="cat-title" title="<%= cat.name %>"><%= cat.name %></span>
+                <span class="cat-points"><%= cat.lifeSpan %></span>
+              </div>
+
+              <div class="card-photo">
+                <img 
+                  src="<%= cat.image %>" 
+                  alt="<%= cat.name %>" 
+                  loading="lazy">
+              </div>
+
+              <div class="card-banner">
+                <span class="banner-origin"><%= cat.origin %></span>
+                <span class="banner-group"><%= cat.breedGroup %></span>
+              </div>
+
+              <div class="card-power-box">
+                <p><strong>História:</strong> <%= cat.story %></p>
+              </div>
+
+              <div class="card-footer">
+                <span>= <%= cat.tagline.toLowerCase() %> =</span>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <nav class="pagination" aria-label="Paginação">
+      <% if (currentPage > 1) { %>
+        <a href="/gatos?page=<%= currentPage - 1 %>" class="page-button">Anterior</a>
+      <% } else { %>
+        <span class="page-button disabled">Anterior</span>
+      <% } %>
+
+      <span class="page-info">Página <strong><%= currentPage %></strong></span>
+
+      <% if (hasNextPage) { %>
+        <a href="/gatos?page=<%= currentPage + 1 %>" class="page-button">Próxima</a>
+      <% } else { %>
+        <span class="page-button disabled">Próxima</span>
+      <% } %>
+    </nav>
+  </main>
+</body>
+</html>
