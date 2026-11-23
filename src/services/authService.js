@@ -2,14 +2,21 @@ const pool = require("./../data/database");
 const bcrypt = require("bcrypt");
 
 const register = async (name, email, password) => {
-  const password_hash = await bcrypt.hash(password, 10);
+  const password_hash = await bcrypt.hash(password, 12);
 
-  const result = await pool.query(
-    "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email",
-    [name.trim(), email.trim().toLowerCase(), password_hash],
-  );
-
-  return result.rows[0];
+  try {
+    const result = await pool.query(
+      "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3)",
+      [name.trim(), email.trim().toLowerCase(), password_hash],
+    );
+  } catch (err) {
+    if (err.code === "23505") {
+      const error = new Error("Este e-mail já está cadastrado.");
+      error.status = 409;
+      throw error;
+    }
+    throw err;
+  }
 };
 
 const authenticate = async (email, password) => {
