@@ -7,7 +7,7 @@ const authService = require("./../services/authService");
 router.get(["/", "/login"], (req, res) => {
   if (req.session.userId) return res.redirect("/gatos");
 
-  res.render("auth", {
+  res.status(200).render("auth", {
     titulo: "Login",
     modo: "login",
   });
@@ -16,7 +16,7 @@ router.get(["/", "/login"], (req, res) => {
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
-  if (!email || !password) {
+  if (!email?.trim() || !password) {
     return res.status(400).render("auth", {
       titulo: "Login",
       modo: "login",
@@ -29,8 +29,7 @@ router.post("/login", async (req, res) => {
     const user = await authService.authenticate(email, password);
 
     if (!user) {
-      console.log(user);
-      return res.status(400).render("auth", {
+      return res.status(401).render("auth", {
         titulo: "Login",
         modo: "login",
         type: "erro",
@@ -40,7 +39,7 @@ router.post("/login", async (req, res) => {
 
     req.session.regenerate((err) => {
       if (err) {
-        console.error(err);
+        console.error("[POST /login] Erro ao regenerar sessão:", err);
         return res.status(500).send("Erro ao criar sessão.");
       }
 
@@ -49,14 +48,14 @@ router.post("/login", async (req, res) => {
 
       req.session.save((err) => {
         if (err) {
-          console.error(err);
+          console.error("[POST /login] Erro ao salvar sessão:", err);
           return res.status(500).send("Erro ao salvar sessão.");
         }
         res.redirect("/gatos");
       });
     });
   } catch (err) {
-    console.error(err);
+    console.error("[POST /login] Erro inesperado ao autenticar usuário:", err);
     return res.status(500).render("auth", {
       titulo: "Login",
       modo: "login",
@@ -67,7 +66,9 @@ router.post("/login", async (req, res) => {
 });
 
 router.get("/cadastro", (req, res) => {
-  res.render("auth", {
+  if (req.session.userId) return res.redirect("/gatos");
+
+  res.status(200).render("auth", {
     titulo: "Cadastro",
     modo: "cadastro",
   });
@@ -76,7 +77,7 @@ router.get("/cadastro", (req, res) => {
 router.post("/cadastro", async (req, res) => {
   const { name, email, password } = req.body;
 
-  if (!name || !email || !password || password.length < 6) {
+  if (!name?.trim() || !email?.trim() || !password || password.length < 6) {
     return res.status(400).render("auth", {
       titulo: "Cadastro",
       modo: "cadastro",
@@ -88,37 +89,33 @@ router.post("/cadastro", async (req, res) => {
   try {
     await authService.register(name, email, password);
 
-    res.render("auth", {
+    res.status(201).render("auth", {
       titulo: "Login",
       modo: "login",
       type: "sucesso",
       message: "Conta criada com sucesso!",
     });
   } catch (err) {
-    console.error(err);
+    console.error(
+      "[POST /cadastro] Erro inesperado ao registrar usuário:",
+      err,
+    );
+    const message = err.status ? err.message : "Erro interno no servidor.";
+    const status = err.status || 500;
 
-    if (err.code === "23505") {
-      return res.status(400).render("auth", {
-        titulo: "Cadastro",
-        modo: "cadastro",
-        type: "erro",
-        message: "Este e-mail já está cadastrado.",
-      });
-    }
-
-    res.status(500).render("auth", {
+    return res.status(status).render("auth", {
       titulo: "Cadastro",
       modo: "cadastro",
       type: "erro",
-      message: "Erro interno no servidor.",
+      message: message,
     });
   }
 });
 
-router.post("/logout", isAuthenticated, (req, res) => {
+router.get("/logout", isAuthenticated, (req, res) => {
   req.session.destroy((err) => {
     if (err) {
-      console.error("Erro ao encerrar sessão:", err);
+      console.error("[GET /logout] Erro ao encerrar sessão:", err);
       return res.redirect("/gatos");
     }
 
