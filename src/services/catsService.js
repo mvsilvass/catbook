@@ -1,9 +1,9 @@
 const PLACEHOLDER_URL = "https://placehold.co/400x300";
+const CAT_API_BASE_URL = "https://api.thecatapi.com/v1";
 const IMAGE_URL = "https://cdn2.thecatapi.com/images";
-const BLEEDS_URL = "https://api.thecatapi.com/v1";
 
 const fetchCatBreeds = async (page = 1, limit = 1) => {
-  const url = `${BLEEDS_URL}/breeds?limit=${limit}&page=${Math.max(0, page - 1)}`;
+  const url = `${CAT_API_BASE_URL}/breeds?limit=${limit}&page=${Math.max(0, page - 1)}`;
 
   const response = await fetch(url, {
     headers: {
@@ -11,7 +11,13 @@ const fetchCatBreeds = async (page = 1, limit = 1) => {
     },
   });
 
-  if (!response.ok) return null;
+  if (!response.ok) {
+    const error = new Error(
+      `Falha na The Cat API (${response.status} ${response.statusText})`,
+    );
+    error.status = response.status;
+    throw error;
+  }
 
   return response.json();
 };
@@ -23,8 +29,9 @@ const getCatImage = (breed, theme) => {
 
   const bgHex = theme.inner.replace("#", "");
   const textHex = theme.text.replace("#", "");
+  const breedName = breed?.name || "Gato";
 
-  return `${PLACEHOLDER_URL}/${bgHex}/${textHex}?text=${encodeURIComponent(breed.name)}`;
+  return `${PLACEHOLDER_URL}/${bgHex}/${textHex}?text=${encodeURIComponent(breedName)}`;
 };
 
 module.exports = { fetchCatBreeds, getCatImage };
