@@ -16,7 +16,7 @@
       <a href="/favoritos" class="nav-item">Favoritos</a>
 
       <form action="/logout" method="POST" class="logout-form">
-        <button type="submit" class="nav-item logout-item">Sair</button>
+        <button type="submit" class="nav-item">Sair</button>
       </form>
     </nav>
   </header>
@@ -42,7 +42,7 @@
               data-cat-id="<%= cat.id %>"
               aria-label="Favoritar <%= cat.name %>"
               title="Favoritar">
-              <svg viewBox="0 0 24 24" width="28" height="28">
+              <svg viewBox="0 0 24 24">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 
                 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 
                 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -52,7 +52,7 @@
             <div class="card-inner">
               <div class="card-top">
                 <span class="cat-title" title="<%= cat.name %>"><%= cat.name %></span>
-                <span class="cat-points"><%= cat.lifeSpan %></span>
+                <span><%= cat.lifeSpan %></span>
               </div>
 
               <div class="card-photo">
@@ -63,8 +63,8 @@
               </div>
 
               <div class="card-banner">
-                <span class="banner-origin"><%= cat.origin %></span>
-                <span class="banner-group"><%= cat.breedGroup %></span>
+                <span><%= cat.origin %></span>
+                <span><%= cat.breedGroup %></span>
               </div>
 
               <div class="card-power-box">
@@ -99,8 +99,7 @@
 
   <script>
     document.querySelectorAll('.fav-button').forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-        e.stopPropagation();
+      btn.addEventListener('click', async () => {
         const catId = btn.dataset.catId;
 
         btn.classList.toggle('is-favorite');
@@ -113,7 +112,7 @@
           });
 
           if (!response.ok) {
-            btn.classList.toggle('is-favorite');
+            throw new Error('Falha ao atualizar favorito no servidor');
           }
         } catch (err) {
           btn.classList.toggle('is-favorite');
