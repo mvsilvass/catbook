@@ -5,21 +5,61 @@ body {
   min-height: 100vh;
 }
 
-.page-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
+/* --- Header --- */
+.main-header {
+  max-width: 1200px;
+  margin: 0 auto 2.5rem auto;
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
-.page-header h1 {
+.header-logo {
   color: var(--cor-primaria);
-  letter-spacing: 2px;
-  font-size: 3.5rem;
+  letter-spacing: 1.5px;
+  font-size: 2.3rem;
+  font-weight: bold;
+  line-height: 1;
 }
 
-.page-header p {
-  font-size: 1.15rem;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
 }
 
+.logout-form {
+  display: flex;
+  align-items: center;
+}
+
+.nav-item {
+  font-family: inherit;
+  background: none;
+  padding: 0.35rem 0.2rem;
+  font-weight: bold;
+  font-size: 1rem;
+  color: var(--cor-texto);
+  opacity: 0.65;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--cor-primaria);
+  opacity: 1;
+}
+
+.nav-item.active {
+  color: var(--cor-primaria);
+  opacity: 1;
+  border-bottom-color: var(--cor-primaria);
+}
+
+/* --- Container e Grid --- */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -28,10 +68,11 @@ body {
 .cats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 2rem;
+  gap: 2.4rem 2rem;
 }
 
 .cat-card {
+  position: relative;
   background-color: var(--frame);
   border-radius: 24px;
   box-shadow: 0 10px 25px rgba(250, 105, 158, 0.25);
@@ -40,8 +81,64 @@ body {
     box-shadow 0.3s ease;
   cursor: pointer;
   padding: 12px;
+  overflow: visible;
 }
 
+/* --- Botão de Favorito --- */
+.fav-button {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border: 4px solid var(--frame);
+  background-color: white;
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  top: -16px;
+  right: -16px;
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fav-button svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--cor-fundo);
+  stroke: var(--cor-primaria);
+  stroke-width: 2px;
+  transition:
+    fill 0.25s ease,
+    transform 0.25s ease;
+}
+
+.fav-button:hover {
+  transform: scale(1.15) rotate(8deg);
+  box-shadow: 0 10px 24px rgba(250, 105, 158, 0.35);
+}
+
+.fav-button:hover svg {
+  fill: var(--cor-secundaria);
+}
+
+.fav-button.is-favorite {
+  background-color: var(--cor-primaria);
+  border-color: white;
+}
+
+.fav-button.is-favorite svg {
+  transform: scale(1.08);
+  stroke: white;
+  fill: white;
+}
+
+/* --- Conteúdo do Card --- */
 .card-inner {
   background-color: var(--frame);
   border: 3px solid var(--inner);
@@ -61,13 +158,14 @@ body {
   font-weight: bold;
   font-size: 1.05rem;
   letter-spacing: 0.5px;
+  padding-right: 26px;
 }
 
 .cat-title {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
-  max-width: 75%;
+  max-width: 72%;
 }
 
 .card-photo {
@@ -117,6 +215,7 @@ body {
   font-weight: bold;
 }
 
+/* --- Paginação e Estados --- */
 .pagination {
   margin-top: 2.5rem;
   display: flex;
@@ -156,10 +255,12 @@ body {
   font-weight: bold;
 }
 
+/* --- Hover e Responsividade --- */
 @media (hover: hover) {
   .cat-card:hover {
     transform: translateY(-10px) rotate(1.5deg);
     box-shadow: 0 15px 35px rgba(250, 105, 158, 0.25);
+    z-index: 5;
   }
 
   .cat-card:nth-child(even):hover {
@@ -178,7 +279,29 @@ body {
 
 @media (max-width: 720px) {
   body {
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1.2rem;
+  }
+
+  .main-header {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .header-actions {
+    gap: 1.2rem;
+  }
+
+  .nav-item {
+    font-size: 0.95rem;
+  }
+
+  .fav-button {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    top: -12px;
+    right: -10px;
   }
 
   .pagination {
