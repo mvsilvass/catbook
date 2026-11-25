@@ -112,10 +112,10 @@ router.post("/cadastro", async (req, res) => {
   }
 });
 
-router.get("/logout", isAuthenticated, (req, res) => {
+router.post("/logout", isAuthenticated, (req, res) => {
   req.session.destroy((err) => {
     if (err) {
-      console.error("[GET /logout] Erro ao encerrar sessão:", err);
+      console.error("[POST /logout] Erro ao encerrar sessão:", err);
       return res.redirect("/gatos");
     }
 
