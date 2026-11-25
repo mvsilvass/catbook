@@ -147,18 +147,22 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   color: var(--text);
   font-weight: bold;
   font-size: 1.05rem;
   letter-spacing: 0.5px;
-  padding-right: 26px;
 }
 
 .cat-title {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
-  max-width: 72%;
+}
+
+.card-top span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-photo {
