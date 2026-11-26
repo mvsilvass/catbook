@@ -1,4 +1,5 @@
-const catsService = require("../services/catsService");
+const PLACEHOLDER_URL = "https://placehold.co/400x300";
+const IMAGE_URL = "https://cdn2.thecatapi.com/images";
 const cardThemes = require("../utils/cardThemes");
 
 const DEFAULT_VALUES = {
@@ -6,8 +7,21 @@ const DEFAULT_VALUES = {
   LIFE_SPAN: "12-15 anos",
   ORIGIN: "DESCONHECIDA",
   BREED_GROUP: "Felino",
-  STORY: "Um companheiro curioso, fofo e pronto para explorar cada canto da casa.",
+  STORY:
+    "Um companheiro curioso, fofo e pronto para explorar cada canto da casa.",
   TAGLINE: "fofo • curioso • amigo",
+};
+
+const getCatImage = (breed, theme) => {
+  if (breed.image?.url) return breed.image.url;
+  if (breed.reference_image_id)
+    return `${IMAGE_URL}/${breed.reference_image_id}.jpg`;
+
+  const bgHex = theme.inner.replace("#", "");
+  const textHex = theme.text.replace("#", "");
+  const breedName = breed?.name || "Gato";
+
+  return `${PLACEHOLDER_URL}/${bgHex}/${textHex}?text=${encodeURIComponent(breedName)}`;
 };
 
 function formatOrigin(origin, countryCode) {
@@ -26,9 +40,11 @@ function toCatCard(breed, index) {
 
   return {
     id: breed.id,
-    image: catsService.getCatImage(breed, theme),
+    image: getCatImage(breed, theme),
     name: (breed.name || DEFAULT_VALUES.NAME).toUpperCase(),
-    lifeSpan: breed.life_span ? `${breed.life_span} anos` : DEFAULT_VALUES.LIFE_SPAN,
+    lifeSpan: breed.life_span
+      ? `${breed.life_span} anos`
+      : DEFAULT_VALUES.LIFE_SPAN,
     origin: formatOrigin(breed.origin, breed.country_code),
     breedGroup: breed.breed_group || DEFAULT_VALUES.BREED_GROUP,
     story: breed.history || breed.description || DEFAULT_VALUES.STORY,
@@ -37,4 +53,4 @@ function toCatCard(breed, index) {
   };
 }
 
-module.exports = { toCatCard };
+module.exports = toCatCard;
