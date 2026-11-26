@@ -31,7 +31,7 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure:  true,
+      secure: true,
       sameSite: "lax",
       maxAge: 1000 * 60 * 60,
     },
@@ -47,9 +47,11 @@ const options = {
 const { isAuthenticated, isAuthorized } = require("./guards/authGuard");
 const authController = require("./controllers/authController");
 const catsController = require("./controllers/catsController");
+const favoritesController = require("./controllers/favoritesController");
 
 app.use(authController);
 app.use(catsController);
+app.use(favoritesController);
 
 app.get("/admin", isAuthenticated, isAuthorized, (req, res) => {
   res.send("Área restrita de administração");
