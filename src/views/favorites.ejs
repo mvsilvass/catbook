@@ -1,0 +1,116 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Favoritos - CatBook</title>
+        <link rel="shortcut icon" href="/icon.png" type="image/x-icon" />
+        <link rel="stylesheet" href="/styles/cats.css">
+    </head>
+    <body>
+    <header class="main-header">
+        <a href="/gatos" class="header-logo">CatBook</a>
+
+        <nav class="header-actions" aria-label="Navegação principal">
+        <a href="/gatos" class="nav-item">Raças</a>
+        <a href="/favoritos" class="nav-item active">Favoritos</a>
+
+        <form action="/logout" method="POST" class="logout-form">
+            <button type="submit" class="nav-item">Sair</button>
+        </form>
+        </nav>
+    </header>
+
+    <main class="container">
+        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <p class="empty-state"><%= errorMessage %></p>
+        <% } else if (cats.length === 0) { %>
+        <p class="empty-state">Você ainda não favoritou nenhum gatinho!</p>
+        <% } else { %>
+        <div class="cats-grid">
+            <% cats.forEach(cat => { %>
+            <article 
+                class="cat-card" 
+                style="--frame: <%= cat.theme.frame %>; 
+                    --inner: <%= cat.theme.inner %>; 
+                    --text: <%= cat.theme.text %>; 
+                    --badge: <%= cat.theme.badge %>;">
+
+                <button 
+                type="button"
+                class="fav-button is-favorite" 
+                data-cat-id="<%= cat.id %>"
+                aria-label="Remover <%= cat.name %> dos favoritos"
+                title="Remover dos favoritos">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 
+                    4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 
+                    3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                </button>
+
+                <div class="card-inner">
+                <div class="card-top">
+                    <span class="cat-title" title="<%= cat.name %>"><%= cat.name %></span>
+                    <span><%= cat.lifeSpan %></span>
+                </div>
+
+                <div class="card-photo">
+                    <img 
+                    src="<%= cat.image %>" 
+                    alt="<%= cat.name %>" 
+                    loading="lazy">
+                </div>
+
+                <div class="card-banner">
+                    <span><%= cat.origin %></span>
+                    <span><%= cat.breedGroup %></span>
+                </div>
+
+                <div class="card-power-box">
+                    <p><strong>História:</strong> <%= cat.story %></p>
+                </div>
+
+                <div class="card-footer">
+                    <span>= <%= cat.tagline.toLowerCase() %> =</span>
+                </div>
+                </div>
+            </article>
+            <% }) %>
+        </div>
+        <% } %>
+    </main>
+
+    <script>
+        document.querySelectorAll('.fav-button').forEach(btn => {
+            btn.addEventListener('click', async () => {
+            const catId = btn.dataset.catId;
+            const card = btn.closest('.cat-card');
+            const grid = document.querySelector('.cats-grid');
+
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`/favoritos/${catId}`, { method: 'DELETE' });
+
+                if (!response.ok) {
+                    throw new Error('Falha ao remover favorito no servidor');
+                }
+
+                card.remove();
+
+                if (grid && grid.children.length === 0) {
+                    const emptyMsg = document.createElement('p');
+                    emptyMsg.className = 'empty-state';
+                    emptyMsg.textContent = 'Você ainda não favoritou nenhum gatinho!';
+                    grid.replaceWith(emptyMsg);
+                }
+                } catch (err) {
+                btn.disabled = false;
+                console.error('Erro ao remover favorito:', err);
+                }
+            });
+        });
+    </script>
+    </body>
+    </html>

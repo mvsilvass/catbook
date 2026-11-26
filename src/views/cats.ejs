@@ -40,6 +40,7 @@
               type="button"
               class="fav-button <%= cat.isFavorite ? 'is-favorite' : '' %>" 
               data-cat-id="<%= cat.id %>"
+              data-cat-url="<%= cat.image %>"
               aria-label="Favoritar <%= cat.name %>"
               title="Favoritar">
               <svg viewBox="0 0 24 24">
@@ -101,14 +102,19 @@
     document.querySelectorAll('.fav-button').forEach(btn => {
       btn.addEventListener('click', async () => {
         const catId = btn.dataset.catId;
+        const catUrl = btn.dataset.catUrl;
+        
+        const isCurrentlyFavorite = btn.classList.contains('is-favorite');
+        const method = isCurrentlyFavorite ? 'DELETE' : 'PUT';
 
         btn.classList.toggle('is-favorite');
+        btn.disabled = true;
 
         try {
-          const response = await fetch('/favoritos', {
-            method: 'PUT',
+          const response = await fetch(`/favoritos/${catId}`, {
+            method,
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ catId })
+            body: method === 'PUT' ? JSON.stringify({ catUrl }) : null
           });
 
           if (!response.ok) {
@@ -117,6 +123,8 @@
         } catch (err) {
           btn.classList.toggle('is-favorite');
           console.error('Erro ao atualizar favorito:', err);
+        } finally {
+          btn.disabled = false;
         }
       });
     });
