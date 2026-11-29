@@ -12,6 +12,7 @@ const CARDS_PER_PAGE = 15;
 router.get("/gatos", isAuthenticated, async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const userId = req.session.userId;
+  const isAdmin = req.session.isAdmin;
 
   try {
     const [data, favoriteIds] = await Promise.all([
@@ -28,6 +29,7 @@ router.get("/gatos", isAuthenticated, async (req, res) => {
 
     return res.status(200).render("cats", {
       cats,
+      isAdmin,
       currentPage: page,
       hasNextPage: cats.length === CARDS_PER_PAGE,
     });
@@ -36,6 +38,7 @@ router.get("/gatos", isAuthenticated, async (req, res) => {
 
     return res.status(502).render("cats", {
       cats: [],
+      isAdmin,
       currentPage: page,
       hasNextPage: false,
       errorMessage:

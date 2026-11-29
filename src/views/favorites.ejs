@@ -15,6 +15,10 @@
         <a href="/gatos" class="nav-item">Raças</a>
         <a href="/favoritos" class="nav-item active">Favoritos</a>
 
+        <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+            <a href="/admin" class="nav-item">Admin</a>
+        <% } %>
+
         <form action="/logout" method="POST" class="logout-form">
             <button type="submit" class="nav-item">Sair</button>
         </form>

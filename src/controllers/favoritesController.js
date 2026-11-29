@@ -9,6 +9,7 @@ const catsService = require("./../services/catsService");
 
 router.get("/favoritos", isAuthenticated, async (req, res) => {
   const userId = req.session.userId;
+  const isAdmin = req.session.isAdmin;
 
   try {
     const favoriteIds = await favoritesService.getUserFavoriteIds(userId);
@@ -21,7 +22,7 @@ router.get("/favoritos", isAuthenticated, async (req, res) => {
         }))
       : [];
 
-    return res.status(200).render("favorites", { cats });
+    return res.status(200).render("favorites", { cats, isAdmin });
   } catch (err) {
     console.error(
       `[GET /favoritos] Erro ao carregar favoritos do usuário ${userId}:`,
@@ -30,6 +31,7 @@ router.get("/favoritos", isAuthenticated, async (req, res) => {
 
     return res.status(502).render("favorites", {
       cats: [],
+      isAdmin,
       errorMessage:
         "Não foi possível carregar seus favoritos no momento. Tente novamente.",
     });
