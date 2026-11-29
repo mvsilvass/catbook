@@ -9,11 +9,10 @@
   </head>
   <body>
     <main class="auth-container">
-      
       <% if (typeof message !== 'undefined' && message) { %>
-        <div class="message <%= typeof type !== 'undefined' ? type : '' %>">
-          <span><%= message %></span>
-        </div>
+      <div class="message <%= typeof type !== 'undefined' ? type : '' %>">
+        <span><%= message %></span>
+      </div>
       <% } %>
 
       <section class="banner">
@@ -23,57 +22,37 @@
 
       <section class="form-box">
         <% if (modo === 'login') { %>
-          <h1>LOGIN</h1>
+        <h1>LOGIN</h1>
 
-          <form action="/login" method="POST">
-            <input 
-              type="text" 
-              name="email" 
-              placeholder="E-mail" 
-              required 
-            />
+        <form action="/login" method="POST">
+          <input type="text" name="email" placeholder="E-mail" required />
 
-            <input 
-              type="password" 
-              name="password" 
-              placeholder="Senha" 
-              required 
-            />
+          <input type="password" name="password" placeholder="Senha" required />
 
-            <button type="submit">Entrar</button>
-          </form>
+          <button type="submit">Entrar</button>
+        </form>
 
-          <p>Não tem uma conta? <a href="/cadastro">Criar conta</a></p>
+        <p>Não tem uma conta? <a href="/cadastro">Criar conta</a></p>
 
         <% } else { %>
-          <h1>CRIAR CONTA</h1>
+        <h1>CRIAR CONTA</h1>
 
-          <form action="/cadastro" method="POST">
-            <input 
-              type="text" 
-              name="name" 
-              placeholder="Nome" 
-              required 
-            />
+        <form action="/cadastro" method="POST">
+          <input type="text" name="name" placeholder="Nome" required />
 
-            <input 
-              type="email" 
-              name="email" 
-              placeholder="E-mail" 
-              required 
-            />
+          <input type="email" name="email" placeholder="E-mail" required />
 
-            <input 
-              type="password" 
-              name="password" 
-              placeholder="Crie uma senha" 
-              required 
-            />
+          <input
+            type="password"
+            name="password"
+            placeholder="Crie uma senha"
+            required
+          />
 
-            <button type="submit">Cadastrar</button>
-          </form>
+          <button type="submit">Cadastrar</button>
+        </form>
 
-          <p>Já tem uma conta? <a href="/login">Fazer login</a></p>
+        <p>Já tem uma conta? <a href="/login">Fazer login</a></p>
         <% } %>
       </section>
     </main>
