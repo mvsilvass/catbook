@@ -1,13 +1,10 @@
 @import url("./global.css");
 
 body {
-  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  margin: 0;
-  padding: 20px;
   overflow: hidden;
 }
 
@@ -42,9 +39,9 @@ body {
   height: auto;
 }
 
-.logo-texto {
+.logo-text {
   font-family: "Fredoka", sans-serif;
-  color: var(--cor-texto);
+  color: var(--color-text);
   letter-spacing: 6px;
   font-size: 2.2rem;
   font-weight: bold;
@@ -109,9 +106,7 @@ body {
   letter-spacing: 1px;
   cursor: pointer;
   color: white;
-  transition:
-    background-color 0.2s,
-    transform 0.1s;
+  transition: background-color 0.2s;
 }
 
 .form-box button:hover {
@@ -143,12 +138,12 @@ body {
   animation: fadeInOut 4s forwards;
 }
 
-.message.erro {
+.message.error {
   box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
   background-color: #ff4d6d;
 }
 
-.message.sucesso {
+.message.success {
   box-shadow: 0 8px 20px rgba(46, 196, 182, 0.35);
   background-color: #2ec4b6;
 }
@@ -156,19 +151,19 @@ body {
 @keyframes fadeInOut {
   0% {
     opacity: 0;
-    transform: translate(-50%, -15px);
+    transform: translateX(-50%) translateY(-15px);
   }
   10% {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateX(-50%) translateY(0);
   }
   85% {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateX(-50%) translateY(0);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -15px);
+    transform: translateX(-50%) translateY(-15px);
     visibility: hidden;
   }
 }
@@ -198,7 +193,7 @@ body {
     width: 120px;
   }
 
-  .logo-texto {
+  .logo-text {
     letter-spacing: 4px;
     font-size: 1.6rem;
   }
