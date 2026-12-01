@@ -37,7 +37,6 @@
   transform: scale(0.8);
   transition:
     opacity 0.2s ease,
-    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.2s ease,
     box-shadow 0.2s ease;
 }
@@ -56,7 +55,6 @@
 .fav-button.is-favorite {
   opacity: 1;
   transform: scale(1);
-  pointer-events: auto;
   background-color: var(--color-primary);
   border-color: white;
 }
@@ -128,7 +126,7 @@
   font-weight: bold;
 }
 
-.card-power-box {
+.card-story {
   background-color: var(--inner);
   text-align: justify;
   border-radius: 14px;
@@ -200,7 +198,6 @@
   .cat-card:hover .fav-button {
     opacity: 1;
     transform: scale(1);
-    pointer-events: auto;
   }
 
   .cat-card:hover .fav-button:hover {
@@ -222,7 +219,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .fav-button {
     width: 48px;
     height: 48px;
