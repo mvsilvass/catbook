@@ -16,8 +16,8 @@
       <% } %>
 
       <section class="banner">
-        <img src="/assets/gato-espiando.png" alt="Gato preto ilustrado" />
-        <span class="logo-texto">catbook</span>
+        <img src="/assets/gato-espiando.png" alt="Gato preto espiando" />
+        <span class="logo-text">catbook</span>
       </section>
 
       <section class="form-box">
@@ -25,10 +25,14 @@
         <h1>LOGIN</h1>
 
         <form action="/login" method="POST">
-          <input type="text" name="email" placeholder="E-mail" required />
-
-          <input type="password" name="password" placeholder="Senha" required />
-
+          <input type="email" name="email" placeholder="E-mail" required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Senha"
+            minlength="6"
+            required
+          />
           <button type="submit">Entrar</button>
         </form>
 
@@ -39,16 +43,14 @@
 
         <form action="/cadastro" method="POST">
           <input type="text" name="name" placeholder="Nome" required />
-
           <input type="email" name="email" placeholder="E-mail" required />
-
           <input
             type="password"
             name="password"
             placeholder="Crie uma senha"
+            minlength="6"
             required
           />
-
           <button type="submit">Cadastrar</button>
         </form>
 
