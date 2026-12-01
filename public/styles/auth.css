@@ -24,7 +24,7 @@ body {
 }
 
 .banner {
-  background-color: var(--cor-primaria);
+  background-color: var(--color-primary);
   border-radius: 16px 0 0 16px;
   display: flex;
   flex-direction: column;
@@ -63,7 +63,7 @@ body {
 
 .form-box h1 {
   font-family: "Fredoka", sans-serif;
-  color: var(--cor-primaria);
+  color: var(--color-primary);
   font-size: 1.8rem;
   letter-spacing: 2px;
   margin-bottom: 28px;
@@ -78,9 +78,9 @@ body {
 }
 
 .form-box input {
-  background-color: var(--cor-fundo);
+  background-color: var(--color-background);
   border: 2px solid transparent;
-  color: var(--cor-texto);
+  color: var(--color-text);
   box-sizing: border-box;
   border-radius: 25px;
   font-size: 0.95rem;
@@ -94,11 +94,11 @@ body {
 }
 
 .form-box input:focus {
-  border-color: var(--cor-secundaria);
+  border-color: var(--color-secondary);
 }
 
 .form-box button {
-  background-color: var(--cor-primaria);
+  background-color: var(--color-primary);
   width: 100%;
   padding: 14px;
   margin-top: 8px;
@@ -115,7 +115,7 @@ body {
 }
 
 .form-box button:hover {
-  background-color: var(--cor-secundaria);
+  background-color: var(--color-secondary);
 }
 
 .form-box p {
@@ -125,7 +125,7 @@ body {
 }
 
 .form-box a {
-  color: var(--cor-primaria);
+  color: var(--color-primary);
   font-weight: bold;
 }
 
