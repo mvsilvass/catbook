@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - CatBook</title>
+    <link rel="shortcut icon" href="/icon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="/styles/admin.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <a href="/gatos" class="header-logo">CatBook</a>
+
+      <nav class="header-actions" aria-label="Navegação principal">
+        <a href="/gatos" class="nav-item">Raças</a>
+        <a href="/favoritos" class="nav-item">Favoritos</a>
+        <a href="/admin" class="nav-item active">Admin</a>
+
+        <form action="/logout" method="POST" class="logout-form">
+          <button type="submit" class="nav-item">Sair</button>
+        </form>
+      </nav>
+    </header>
+
+    <main class="container">
+      <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+      <p class="empty-state"><%= errorMessage %></p>
+      <% } else if (!users || users.length === 0) { %>
+      <p class="empty-state">Nenhum usuário cadastrado.</p>
+      <% } else { %>
+      <div class="table-box">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Tipo</th>
+              <th>Cadastro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach((user) => { %>
+            <tr>
+              <td>#<%= user.id %></td>
+              <td><%= user.name %></td>
+              <td><%= user.email %></td>
+              <td>
+                <span
+                  class="role-pill <%= user.is_admin ? 'is-admin' : 'is-user' %>"
+                >
+                  <%= user.is_admin ? 'Admin' : 'Usuário' %>
+                </span>
+              </td>
+              <td>
+                <%= user.created_at ? new Date(user.created_at).toLocaleDateString('pt-BR') : '-' %>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </main>
+  </body>
+</html>
