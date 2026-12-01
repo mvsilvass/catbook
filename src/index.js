@@ -44,18 +44,15 @@ const options = {
   cert: fs.readFileSync("./certs/server-cert.pem"),
 };
 
-const { isAuthenticated, isAuthorized } = require("./guards/authGuard");
 const authController = require("./controllers/authController");
 const catsController = require("./controllers/catsController");
 const favoritesController = require("./controllers/favoritesController");
+const adminController = require("./controllers/adminController");
 
 app.use(authController);
 app.use(catsController);
 app.use(favoritesController);
-
-app.get("/admin", isAuthenticated, isAuthorized, (req, res) => {
-  res.send("Área restrita de administração");
-});
+app.use(adminController);
 
 https.createServer(options, app).listen(PORT, () => {
   console.log(`Servidor HTTPS iniciado em https://localhost:${PORT}`);
