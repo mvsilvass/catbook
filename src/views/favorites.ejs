@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="/styles/album.css" />
   </head>
   <body>
-    <header class="main-header">
+    <header class="header">
       <a href="/gatos" class="header-logo">CatBook</a>
 
-      <nav class="header-actions" aria-label="Navegação principal">
+      <nav class="header-nav" aria-label="Navegação principal">
         <a href="/gatos" class="nav-item">Raças</a>
         <a href="/favoritos" class="nav-item active">Favoritos</a>
 
@@ -19,7 +19,7 @@
         <a href="/admin" class="nav-item">Admin</a>
         <% } %>
 
-        <form action="/logout" method="POST" class="logout-form">
+        <form action="/logout" method="POST" class="logout">
           <button type="submit" class="nav-item">Sair</button>
         </form>
       </nav>
@@ -27,9 +27,9 @@
 
     <main class="container">
       <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
-      <p class="empty-state"><%= errorMessage %></p>
+      <p class="info-message"><%= errorMessage %></p>
       <% } else if (cats.length === 0) { %>
-      <p class="empty-state">Você ainda não favoritou nenhum gatinho!</p>
+      <p class="info-message">Você ainda não favoritou nenhum gatinho!</p>
       <% } else { %>
       <div class="cats-grid">
         <% cats.forEach(cat => { %>
@@ -69,7 +69,7 @@
                 src="<%= cat.image %>"
                 alt="<%= cat.name %>"
                 loading="lazy"
-              />
+              />  
             </div>
 
             <div class="card-banner">
@@ -77,7 +77,7 @@
               <span><%= cat.breedGroup %></span>
             </div>
 
-            <div class="card-power-box">
+            <div class="card-story">
               <p>
                 <strong>História:</strong>
                 <%= cat.story %>
@@ -99,36 +99,49 @@
     </main>
 
     <script>
-      document.querySelectorAll(".fav-button").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const catId = btn.dataset.catId;
-          const card = btn.closest(".cat-card");
-          const grid = document.querySelector(".cats-grid");
-
-          btn.disabled = true;
-
-          try {
-            const response = await fetch(`/favoritos/${catId}`, {
-              method: "DELETE",
-            });
-
-            if (!response.ok) {
-              throw new Error("Falha ao remover favorito no servidor");
-            }
-
-            card.remove();
-
-            if (grid && grid.children.length === 0) {
-              const emptyMsg = document.createElement("p");
-              emptyMsg.className = "empty-state";
-              emptyMsg.textContent = "Você ainda não favoritou nenhum gatinho!";
-              grid.replaceWith(emptyMsg);
-            }
-          } catch (err) {
-            btn.disabled = false;
-            console.error("Erro ao remover favorito:", err);
-          }
+      async function deleteFavoriteRequest(catId) {
+        const response = await fetch(`/favoritos/${catId}`, {
+          method: "DELETE",
         });
+
+        if (!response.ok) {
+          throw new Error(
+            `[DELETE /favoritos/${catId}] Falha ao remover favorito no servidor`,
+          );
+        }
+      }
+
+      async function handleRemoveFavoriteClick(button) {
+        const { catId } = button.dataset;
+        const card = button.closest(".cat-card");
+        const grid = document.querySelector(".cats-grid");
+
+        button.disabled = true;
+
+        try {
+          await deleteFavoriteRequest(catId);
+          card?.remove();
+
+          if (grid && grid.children.length === 0) {
+            const infoMessage = document.createElement("p");
+            infoMessage.className = "info-message";
+            infoMessage.textContent =
+              "Você ainda não favoritou nenhum gatinho!";
+            grid.replaceWith(infoMessage);
+          }
+        } catch (err) {
+          button.disabled = false;
+          console.error(
+            `[DELETE /favoritos/${catId}] Erro ao remover favorito:`,
+            err,
+          );
+        }
+      }
+
+      document.querySelectorAll(".fav-button").forEach((button) => {
+        button.addEventListener("click", () =>
+          handleRemoveFavoriteClick(button),
+        );
       });
     </script>
   </body>
