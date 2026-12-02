@@ -8,28 +8,28 @@
     <link rel="stylesheet" href="/styles/admin.css" />
   </head>
   <body>
-    <header class="main-header">
+    <header class="header">
       <a href="/gatos" class="header-logo">CatBook</a>
 
-      <nav class="header-actions" aria-label="Navegação principal">
+      <nav class="header-nav" aria-label="Navegação principal">
         <a href="/gatos" class="nav-item">Raças</a>
         <a href="/favoritos" class="nav-item">Favoritos</a>
         <a href="/admin" class="nav-item active">Admin</a>
 
-        <form action="/logout" method="POST" class="logout-form">
+        <form action="/logout" method="POST" class="logout">
           <button type="submit" class="nav-item">Sair</button>
         </form>
       </nav>
     </header>
 
     <main class="container">
-      <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
-      <p class="empty-state"><%= errorMessage %></p>
+      <% if (typeof message !== 'undefined' && message) { %>
+      <p class="info-message"><%= message %></p>
       <% } else if (!users || users.length === 0) { %>
-      <p class="empty-state">Nenhum usuário cadastrado.</p>
+      <p class="info-message">Nenhum usuário cadastrado.</p>
       <% } else { %>
-      <div class="table-box">
-        <table class="users-table">
+      <div class="admin-panel">
+        <table class="admin-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -42,17 +42,15 @@
           <tbody>
             <% users.forEach((user) => { %>
             <tr>
-              <td>#<%= user.id %></td>
-              <td><%= user.name %></td>
-              <td><%= user.email %></td>
-              <td>
-                <span
-                  class="role-pill <%= user.is_admin ? 'is-admin' : 'is-user' %>"
-                >
+              <td data-label="ID">#<%= user.id %></td>
+              <td data-label="Nome"><%= user.name %></td>
+              <td data-label="E-mail"><%= user.email %></td>
+              <td data-label="Tipo">
+                <span class="badge">
                   <%= user.is_admin ? 'Admin' : 'Usuário' %>
                 </span>
               </td>
-              <td>
+              <td data-label="Cadastro">
                 <%= user.created_at ? new Date(user.created_at).toLocaleDateString('pt-BR') : '-' %>
               </td>
             </tr>
