@@ -1,17 +1,10 @@
 @import url("./global.css");
 
-.admin-title {
-  color: var(--color-primary);
-  font-size: 1.6rem;
-  margin-bottom: 1.5rem;
-}
-
-.admin-card {
+.admin-panel {
   background-color: white;
   border-radius: 24px;
   box-shadow: 0 10px 25px rgba(250, 105, 158, 0.25);
   padding: 1rem 1.2rem;
-  overflow-x: auto;
 }
 
 .admin-table {
@@ -47,33 +40,14 @@
   color: white;
 }
 
-.badge-admin {
+.badge {
   background-color: var(--color-primary);
 }
 
-.badge-user {
-  background-color: var(--color-secondary);
-}
-
-@media (max-width: 720px) {
-  .admin-table td {
-    border-bottom: 1px solid rgba(250, 105, 158, 0.16);
-  }
-
-  .admin-table tr td:last-child {
-    border-bottom: none;
-  }
-
-  .admin-title {
-    font-size: 1.35rem;
-    text-align: center;
-  }
-
-  .admin-card {
+@media (max-width: 768px) {
+  .admin-panel {
     background-color: transparent;
     box-shadow: none;
-    padding: 0;
-    overflow-x: visible;
   }
 
   .admin-table thead {
@@ -82,8 +56,7 @@
 
   .admin-table,
   .admin-table tbody,
-  .admin-table tr,
-  .admin-table td {
+  .admin-table tr {
     display: block;
     width: 100%;
   }
@@ -104,6 +77,10 @@
     padding: 0.65rem 0.2rem;
     font-size: 0.92rem;
     text-align: right;
+  }
+
+  .admin-table td:last-child {
+    border-bottom: none;
   }
 
   .admin-table td::before {
