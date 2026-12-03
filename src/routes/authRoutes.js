@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
-const { isAuthenticated } = require("./../guards/authGuard");
-const authService = require("./../services/authService");
+const { isAuthenticated } = require("../guards/authGuard");
+const authService = require("../services/authService");
 
 router.get(["/", "/login"], (req, res) => {
   if (req.session.userId) return res.redirect("/gatos");
@@ -20,7 +20,7 @@ router.post("/login", async (req, res) => {
     return res.status(400).render("auth", {
       titulo: "Login",
       modo: "login",
-      type: "erro",
+      type: "error",
       message: "Preencha e-mail e senha!",
     });
   }
@@ -32,7 +32,7 @@ router.post("/login", async (req, res) => {
       return res.status(401).render("auth", {
         titulo: "Login",
         modo: "login",
-        type: "erro",
+        type: "error",
         message: "Email ou senha incorretos!",
       });
     }
@@ -60,7 +60,7 @@ router.post("/login", async (req, res) => {
     return res.status(500).render("auth", {
       titulo: "Login",
       modo: "login",
-      type: "erro",
+      type: "error",
       message: "Erro interno no servidor.",
     });
   }
@@ -82,7 +82,7 @@ router.post("/cadastro", async (req, res) => {
     return res.status(400).render("auth", {
       titulo: "Cadastro",
       modo: "cadastro",
-      type: "erro",
+      type: "error",
       message: "Informe nome, e-mail e uma senha com pelo menos 6 caracteres",
     });
   }
@@ -93,7 +93,7 @@ router.post("/cadastro", async (req, res) => {
     res.status(201).render("auth", {
       titulo: "Login",
       modo: "login",
-      type: "sucesso",
+      type: "success",
       message: "Conta criada com sucesso!",
     });
   } catch (err) {
@@ -107,7 +107,7 @@ router.post("/cadastro", async (req, res) => {
     return res.status(status).render("auth", {
       titulo: "Cadastro",
       modo: "cadastro",
-      type: "erro",
+      type: "error",
       message: message,
     });
   }

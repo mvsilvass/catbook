@@ -1,11 +1,11 @@
 const express = require("express");
 const router = express.Router();
 
-const { isAuthenticated } = require("./../guards/authGuard");
-const toCatCard = require("./../mappers/catsMapper");
+const { isAuthenticated } = require("../guards/authGuard");
+const toCatCard = require("../mappers/catsMapper");
 
-const favoritesService = require("./../services/favoritesService");
-const catsService = require("./../services/catsService");
+const favoritesService = require("../services/favoritesService");
+const catsService = require("../services/catsService");
 
 const CARDS_PER_PAGE = 15;
 

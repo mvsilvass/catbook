@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
-const { isAuthenticated, isAuthorized } = require("./../guards/authGuard");
-const adminService = require("./../services/adminService");
+const { isAuthenticated, isAuthorized } = require("../guards/authGuard");
+const adminService = require("../services/adminService");
 
 router.get("/admin", isAuthenticated, isAuthorized, async (req, res) => {
   try {
@@ -22,7 +22,7 @@ router.get("/admin", isAuthenticated, isAuthorized, async (req, res) => {
     return res.status(500).render("admin", {
       users: [],
       isAdmin: req.session.isAdmin,
-      errorMessage: "Não foi possível carregar os usuários.",
+      message: "Não foi possível carregar os usuários.",
     });
   }
 });

@@ -1,11 +1,11 @@
 const express = require("express");
 const router = express.Router();
 
-const { isAuthenticated } = require("./../guards/authGuard");
-const toCatCard = require("./../mappers/catsMapper");
+const { isAuthenticated } = require("../guards/authGuard");
+const toCatCard = require("../mappers/catsMapper");
 
-const favoritesService = require("./../services/favoritesService");
-const catsService = require("./../services/catsService");
+const favoritesService = require("../services/favoritesService");
+const catsService = require("../services/catsService");
 
 router.get("/favoritos", isAuthenticated, async (req, res) => {
   const userId = req.session.userId;
@@ -40,7 +40,7 @@ router.get("/favoritos", isAuthenticated, async (req, res) => {
 
 router.put("/favoritos/:id", isAuthenticated, async (req, res) => {
   const catId = req.params.id;
-  const { catUrl } = req.body;
+  const { imageUrl } = req.body;
   const userId = req.session.userId;
 
   if (!catId) {
@@ -48,7 +48,7 @@ router.put("/favoritos/:id", isAuthenticated, async (req, res) => {
   }
 
   try {
-    await favoritesService.addFavorite(userId, catId, catUrl);
+    await favoritesService.addFavorite(userId, catId, imageUrl);
     return res.status(200).json({ isFavorite: true });
   } catch (err) {
     console.error(`[PUT /favoritos/${catId}] Erro ao favoritar:`, err);

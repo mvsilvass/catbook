@@ -44,15 +44,15 @@ const options = {
   cert: fs.readFileSync("./certs/server-cert.pem"),
 };
 
-const authController = require("./controllers/authController");
-const catsController = require("./controllers/catsController");
-const favoritesController = require("./controllers/favoritesController");
-const adminController = require("./controllers/adminController");
+const authRoutes = require("./routes/authRoutes");
+const catsRoutes = require("./routes/catsRoutes");
+const favoritesRoutes = require("./routes/favoritesRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
-app.use(authController);
-app.use(catsController);
-app.use(favoritesController);
-app.use(adminController);
+app.use(authRoutes);
+app.use(catsRoutes);
+app.use(favoritesRoutes);
+app.use(adminRoutes);
 
 https.createServer(options, app).listen(PORT, () => {
   console.log(`Servidor HTTPS iniciado em https://localhost:${PORT}`);
