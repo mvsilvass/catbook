@@ -26,8 +26,8 @@
     </header>
 
     <main class="container">
-      <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
-      <p class="info-message"><%= errorMessage %></p>
+      <% if (typeof message !== 'undefined' && message) { %>
+      <p class="info-message"><%= message %></p>
       <% } else if (cats.length === 0) { %>
       <p class="info-message">Nenhum gatinho encontrado nesta página!</p>
       <% } else { %>
