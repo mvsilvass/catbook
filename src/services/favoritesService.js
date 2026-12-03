@@ -8,11 +8,11 @@ const getUserFavoriteIds = async (userId) => {
   return rows.map((row) => row.cat_id);
 };
 
-const addFavorite = async (userId, catId, catUrl = "") => {
+const addFavorite = async (userId, catId, imageUrl) => {
   await pool.query(
     `INSERT INTO favorites (user_id, cat_id, cat_url) 
         VALUES ($1, $2, $3) ON CONFLICT (user_id, cat_id) DO NOTHING`,
-    [userId, catId, catUrl],
+    [userId, catId, imageUrl],
   );
 };
 
