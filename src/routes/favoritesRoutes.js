@@ -15,24 +15,22 @@ router.get("/favoritos", isAuthenticated, async (req, res) => {
     const favoriteIds = await favoritesService.getUserFavoriteIds(userId);
     const data = await catsService.fetchFavoriteBreeds(favoriteIds);
 
-    const cats = Array.isArray(data)
-      ? data.map((breed, index) => ({
-          ...toCatCard(breed, index),
-          isFavorite: true,
-        }))
-      : [];
+    const breeds = Array.isArray(data) ? data : [];
+    const cats = breeds.map((breed, index) => {
+      return {
+        ...toCatCard(breed, index),
+        isFavorite: true,
+      };
+    });
 
     return res.status(200).render("favorites", { cats, isAdmin });
-  } catch (err) {
-    console.error(
-      `[GET /favoritos] Erro ao carregar favoritos do usuário ${userId}:`,
-      err,
-    );
 
-    return res.status(502).render("favorites", {
+  } catch (err) {
+    console.error(`[GET /favoritos] Erro ao carregar favoritos do usuário ${userId}:`, err);
+    return res.status(500).render("favorites", {
       cats: [],
       isAdmin,
-      errorMessage:
+      message:
         "Não foi possível carregar seus favoritos no momento. Tente novamente.",
     });
   }
@@ -73,10 +71,7 @@ router.delete("/favoritos/:id", isAuthenticated, async (req, res) => {
 
     return res.status(204).send();
   } catch (err) {
-    console.error(
-      `[DELETE /favoritos/${catId}] Erro ao remover favorito:`,
-      err,
-    );
+    console.error(`[DELETE /favoritos/${catId}] Erro ao remover favorito:`, err);
     return res.status(500).json({ error: "Erro interno ao remover favorito." });
   }
 });
