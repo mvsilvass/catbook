@@ -3,7 +3,7 @@ const isAuthenticated = (req, res, next) => {
     return res.status(401).render("auth", {
       titulo: "Login",
       modo: "login",
-      type: "erro",
+      type: "error",
       message: "Você não está logado!",
     });
   }
