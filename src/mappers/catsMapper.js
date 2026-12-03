@@ -12,16 +12,21 @@ const DEFAULT_VALUES = {
   TAGLINE: "fofo • curioso • amigo",
 };
 
+function buildPlaceholderUrl(breedName, theme) {
+  const bgHex = theme.inner.replace("#", "");
+  const textHex = theme.text.replace("#", "");
+  const label = breedName || "Gato";
+
+  return `${PLACEHOLDER_URL}/${bgHex}/${textHex}?text=${encodeURIComponent(label)}`;
+}
+
 const getCatImage = (breed, theme) => {
   if (breed.image?.url) return breed.image.url;
+
   if (breed.reference_image_id)
     return `${IMAGE_URL}/${breed.reference_image_id}.jpg`;
 
-  const bgHex = theme.inner.replace("#", "");
-  const textHex = theme.text.replace("#", "");
-  const breedName = breed?.name || "Gato";
-
-  return `${PLACEHOLDER_URL}/${bgHex}/${textHex}?text=${encodeURIComponent(breedName)}`;
+  return buildPlaceholderUrl(breed?.name, theme);
 };
 
 function formatOrigin(origin, countryCode) {
@@ -35,21 +40,27 @@ function formatTagline(temperament) {
   return temperament.split(", ").slice(0, 3).join(" • ");
 }
 
+function formatLifeSpan(lifeSpan) {
+  if (!lifeSpan) return DEFAULT_VALUES.LIFE_SPAN;
+  return `${lifeSpan} anos`;
+}
+
 function toCatCard(breed, index) {
   const theme = cardThemes[index % cardThemes.length];
+  const name = (breed.name || DEFAULT_VALUES.NAME).toUpperCase();
+  const breedGroup = breed.breed_group || DEFAULT_VALUES.BREED_GROUP;
+  const story = breed.history || breed.description || DEFAULT_VALUES.STORY;
 
   return {
     id: breed.id,
+    theme: theme,
+    name: name,
+    story: story,
+    breedGroup: breedGroup,
     image: getCatImage(breed, theme),
-    name: (breed.name || DEFAULT_VALUES.NAME).toUpperCase(),
-    lifeSpan: breed.life_span
-      ? `${breed.life_span} anos`
-      : DEFAULT_VALUES.LIFE_SPAN,
-    origin: formatOrigin(breed.origin, breed.country_code),
-    breedGroup: breed.breed_group || DEFAULT_VALUES.BREED_GROUP,
-    story: breed.history || breed.description || DEFAULT_VALUES.STORY,
     tagline: formatTagline(breed.temperament),
-    theme,
+    lifeSpan: formatLifeSpan(breed.life_span),
+    origin: formatOrigin(breed.origin, breed.country_code),
   };
 }
 
