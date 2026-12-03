@@ -71,7 +71,7 @@ Como a aplicação sobe um servidor **HTTPS** e os certificados locais não são
    mkcert -key-file certs/key.pem -cert-file certs/cert.pem localhost 127.0.0.1
    ```
 
-   *(Certifique-se de que os dois arquivos gerados, `key.pem` e `cert.pem`, estejam dentro da pasta `certs/` na raiz do projeto.)*
+   _(Certifique-se de que os dois arquivos gerados, `key.pem` e `cert.pem`, estejam dentro da pasta `certs/` na raiz do projeto.)_
 
 ### 5. Iniciar a aplicação
 
@@ -138,11 +138,11 @@ catbook/
 
 ### Favoritos (`favoritesRoutes.js`)
 
-| Método   | Rota                | Descrição                                                | Acesso      |
-| :------- | :------------------ | :------------------------------------------------------- | :---------- |
-| `GET`    | `/favoritos`        | Renderiza a página com os gatos favoritados pelo usuário | Autenticado |
-| `PUT`    | `/favoritos`        | Adiciona um gato na lista de favoritos do usuário       | Autenticado |
-| `DELETE` | `/favoritos/:catId` | Remove um gato dos favoritos do usuário                  | Autenticado |
+| Método   | Rota             | Descrição                                                | Acesso      |
+| :------- | :--------------- | :------------------------------------------------------- | :---------- |
+| `GET`    | `/favoritos`     | Renderiza a página com os gatos favoritados pelo usuário | Autenticado |
+| `PUT`    | `/favoritos/:id` | Adiciona um gato na lista de favoritos do usuário        | Autenticado |
+| `DELETE` | `/favoritos/:id` | Remove um gato dos favoritos do usuário                  | Autenticado |
 
 ### Administração (`adminRoutes.js`)
 
