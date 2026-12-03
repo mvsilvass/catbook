@@ -24,7 +24,7 @@ async function initialData() {
     );
 
     if (userExists.rows.length === 0) {
-      const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
+      const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
       await pool.query(
         "INSERT INTO users (name, email, password_hash, is_admin) VALUES ($1, $2, $3, TRUE)",
         [ADMIN_NAME, ADMIN_EMAIL, passwordHash],
