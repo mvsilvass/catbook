@@ -10,7 +10,9 @@ const catsService = require("../services/catsService");
 const CARDS_PER_PAGE = 15;
 
 router.get("/gatos", isAuthenticated, async (req, res) => {
-  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const rawPage = parseInt(req.query.page, 10) || 1;
+  const page = Math.max(1, rawPage);
+
   const userId = req.session.userId;
   const isAdmin = req.session.isAdmin;
 
@@ -20,18 +22,20 @@ router.get("/gatos", isAuthenticated, async (req, res) => {
       favoritesService.getUserFavoriteIds(userId),
     ]);
 
-    const cats = Array.isArray(data)
-      ? data.map((breed, index) => ({
-          ...toCatCard(breed, index),
-          isFavorite: favoriteIds.includes(breed.id),
-        }))
-      : [];
+    const breeds = Array.isArray(data) ? data : [];
+    const cats = breeds.map((breed, index) => {
+      return {
+        ...toCatCard(breed, index),
+        isFavorite: favoriteIds.includes(breed.id),
+      };
+    });
 
+    const hasNextPage = cats.length === CARDS_PER_PAGE;
     return res.status(200).render("cats", {
       cats,
       isAdmin,
+      hasNextPage,
       currentPage: page,
-      hasNextPage: cats.length === CARDS_PER_PAGE,
     });
   } catch (err) {
     console.error(`[GET /gatos] Erro ao buscar raças na página ${page}:`, err);
@@ -41,7 +45,7 @@ router.get("/gatos", isAuthenticated, async (req, res) => {
       isAdmin,
       currentPage: page,
       hasNextPage: false,
-      errorMessage:
+      message:
         "Não foi possível carregar os gatos no momento. Tente novamente.",
     });
   }
